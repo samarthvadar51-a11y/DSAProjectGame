@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Chaos — The DSA Arrangement Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wall-cream: #fff4c2;
+      --wall-cream-top: #ffefaa;
+      --wood-panel: #c8965a;
+      --wood-plank: #b27e43;
+      --wood-dark: #6c431d;
+      --chalkboard-green: #1f5e3b;
+      --chalkboard-dark: #16472c;
+      --chalkboard-frame: #7b4a21;
+      --ink-dark: #1d2436;
+      --orange-banner: #ff6e1a;
+      --orange-shadow: #c94c05;
+      --teal-pill: #0b7a8c;
+      --purple-pill: #6c4ce6;
+      --blue-badge: #1e4ed8;
+      --red-timer: #d92626;
+      --green-btn: #25c25a;
+      --green-btn-dark: #15843b;
+      --red-btn: #ef3e42;
+      --red-btn-dark: #ab1d21;
+      --sky-btn: #35b6ff;
+      --sky-btn-dark: #127bb8;
+      --violet-btn: #9b6ef3;
+      --violet-btn-dark: #6338b8;
+      --amber-btn: #ff9c2a;
+      --amber-btn-dark: #c46808;
+      --cream-card: #fffdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      background: #141c2b;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    /* Outer Frame */
+    .game-shell {
+      max-width: 1360px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, var(--wall-cream-top) 0%, var(--wall-cream) 46%, var(--wood-panel) 46.2%, #bf8b4e 100%);
+      border-left: 5px solid var(--ink-dark);
+      border-right: 5px solid var(--ink-dark);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Wood Panel Vertical Grooves */
+    .wood-grooves {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46%;
+      bottom: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 68px,
+        rgba(108, 67, 29, 0.28) 68px,
+        rgba(108, 67, 29, 0.28) 71px
+      );
+      border-top: 4px solid var(--wood-dark);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 4px 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-white-btn {
+      background: #ffffff;
+      color: var(--ink-dark);
+      border: 3.5px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink-dark);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-white-btn:hover {
+      background: #f0f7ff;
+      transform: translateY(-1px);
+    }
+
+    .pill-white-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink-dark);
+    }
+
+    .title-banner {
+      background: linear-gradient(180deg, #ff7e29 0%, var(--orange-banner) 100%);
+      color: #ffffff;
+      border: 4px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 6px 34px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      letter-spacing: 0.04em;
+      text-shadow: 2px 2px 0 var(--ink-dark), -1px -1px 0 var(--ink-dark), 1px -1px 0 var(--ink-dark), -1px 1px 0 var(--ink-dark);
+      box-shadow: 0 5px 0 var(--ink-dark);
+      text-align: center;
+    }
+
+    .top-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-badge {
+      background: var(--purple-pill);
+      color: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 var(--ink-dark);
+    }
+
+    /* Upper Wall Grid: Window + Chalkboard + Clock */
+    .upper-wall {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 185px 1fr 220px;
+      align-items: start;
+      gap: 14px;
+      padding: 6px 18px 0 18px;
+    }
+
+    /* Left Window + Timer */
+    .window-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .classroom-window {
+      width: 152px;
+      height: 118px;
+      background: linear-gradient(180deg, #6ed0ff 0%, #bceaff 100%);
+      border: 4px solid var(--ink-dark);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 4px #8c5828, 0 4px 0 rgba(29, 36, 54, 0.25);
+    }
+
+    .window-pane-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--ink-dark);
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .window-pane-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 4px;
+      background: var(--ink-dark);
+      transform: translateY(-50%);
+      z-index: 3;
+    }
+
+    .sun-spin {
+      transform-origin: 42px 34px;
+      animation: sunPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(8deg); }
+    }
+
+    .cloud-drift {
+      animation: cloudFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes cloudFloat {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(8px); }
+    }
+
+    .timer-pill {
+      width: 164px;
+      background: linear-gradient(180deg, #ef3636 0%, var(--red-timer) 100%);
+      color: #ffffff;
+      border: 3.5px solid var(--ink-dark);
+      border-radius: 14px;
+      padding: 5px 12px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      box-shadow: 0 4px 0 var(--ink-dark);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .timer-pill.urgent {
+      animation: timerBlink 0.65s infinite alternate;
+      background: #ff1e1e;
+    }
+
+    @keyframes timerBlink {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    /* Chalkboard */
+    .chalkboard-frame {
+      background: var(--chalkboard-frame);
+      border: 4px solid var(--ink-dark);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 6px 0 var(--ink-dark);
+      position: relative;
+    }
+
+    .chalkboard-inner {
+      background: radial-gradient(circle at 50% 35%, #277349 0%, var(--chalkboard-green) 70%, var(--chalkboard-dark) 100%);
+      border: 3.5px solid var(--ink-dark);
+      border-radius: 13px;
+      padding: 12px 16px 14px 16px;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .chalk-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      letter-spacing: 0.04em;
+      margin: 0 0 4px 0;
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .chalk-subtitle {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e6ffef;
+      margin: 0 0 12px 0;
+    }
+
+    /* Array Tiles on Chalkboard */
+    .array-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 58px;
+    }
+
+    .array-tile-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .array-tile {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      color: #1a3c8b;
+      border: 3px solid var(--ink-dark);
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .array-tile.compact {
+      width: 34px;
+      height: 34px;
+      font-size: 0.95rem;
+      border-radius: 8px;
+    }
+
+    .array-tile.empty-slot {
+      background: rgba(255, 255, 255, 0.16);
+      color: #b7ebd0;
+      border-style: dashed;
+      border-color: #a9e5c5;
+      box-shadow: none;
+    }
+
+    .array-tile.selected {
+      background: #ffe047;
+      color: var(--ink-dark);
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 6px 0 var(--ink-dark);
+    }
+
+    .array-tile.comparing {
+      background: #ffd43b;
+      color: var(--ink-dark);
+      transform: scale(1.1);
+    }
+
+    .array-tile.swapping {
+      background: #ff7b54;
+      color: #ffffff;
+      transform: scale(1.12);
+    }
+
+    .array-tile.sorted-ok {
+      background: #bbf7d0;
+      color: #14532d;
+      border-color: #166534;
+    }
+
+    .array-tile.bsearch-low {
+      box-shadow: 0 0 0 3px #38bdf8, 0 4px 0 var(--ink-dark);
+    }
+
+    .array-tile.bsearch-mid {
+      background: #fde047;
+      color: var(--ink-dark);
+      transform: translateY(-5px) scale(1.12);
+      box-shadow: 0 0 0 3px #f97316, 0 5px 0 var(--ink-dark);
+    }
+
+    .array-tile.bsearch-high {
+      box-shadow: 0 0 0 3px #f472b6, 0 4px 0 var(--ink-dark);
+    }
+
+    .array-tile.bsearch-dim {
+      opacity: 0.35;
+    }
+
+    .tile-prio {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #d92626;
+      line-height: 1;
+    }
+
+    .tile-idx {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #a7f3d0;
+      font-family: monospace;
+    }
+
+    /* Chalkboard Interactive Sub-bar (for Stage 3 Search or Stage 6 Sort) */
+    .chalk-action-bar {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .chalk-mini-btn {
+      background: #fef08a;
+      color: var(--ink-dark);
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink-dark);
+      transition: transform 0.1s;
+    }
+
+    .chalk-mini-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #fde047;
+    }
+
+    .chalk-mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .chalk-mini-btn.active-algo {
+      background: #38bdf8;
+      color: #ffffff;
+    }
+
+    /* Right Clock + Temp Stack Column */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wall-clock {
+      width: 96px;
+      height: 96px;
+      background: #ffffff;
+      border: 4px solid var(--ink-dark);
+      border-radius: 50%;
+      box-shadow: 0 4px 0 rgba(29, 36, 54, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Middle Playfield: Teacher + Desks + Temp Stack */
+    .classroom-middle {
+      position: relative;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: 165px 1fr 220px;
+      align-items: end;
+      gap: 14px;
+      padding: 4px 18px 6px 18px;
+      flex: 1;
+    }
+
+    /* Teacher Area */
+    .teacher-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .teacher-svg-wrap {
+      position: relative;
+      animation: teacherIdle 3s ease-in-out infinite;
+    }
+
+    @keyframes teacherIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .teacher-badge {
+      background: var(--purple-pill);
+      color: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 4px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 3px 0 var(--ink-dark);
+      margin-top: -4px;
+    }
+
+    .speech-toast {
+      background: #ffffff;
+      color: var(--ink-dark);
+      border: 3px solid var(--ink-dark);
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--ink-dark);
+      margin-bottom: 6px;
+      max-width: 165px;
+      line-height: 1.25;
+    }
+
+    /* Center Classroom Arena: Queue Strip + Desks Grid */
+    .classroom-arena {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 270px;
+    }
+
+    /* FIFO Entry Queue Strip */
+    .queue-strip {
+      width: 100%;
+      background: rgba(255, 253, 245, 0.92);
+      border: 3.5px solid var(--ink-dark);
+      border-radius: 16px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(29, 36, 54, 0.25);
+    }
+
+    .queue-label {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--sky-btn-dark);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .queue-items {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 4px;
+      flex: 1;
+    }
+
+    .queue-student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #e0f2fe;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .queue-student-chip.front-chip {
+      background: #fde047;
+      box-shadow: 0 2px 0 var(--ink-dark);
+    }
+
+    .queue-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      background: var(--ink-dark);
+      color: #ffffff;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    /* Desks Grid */
+    .desks-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 14px 16px;
+      justify-items: center;
+      align-items: end;
+      padding: 4px 6px;
+    }
+
+    .desks-grid.many-seats {
+      grid-template-columns: repeat(5, minmax(92px, 1fr));
+      gap: 10px 10px;
+    }
+
+    .desks-grid.ultra-seats {
+      grid-template-columns: repeat(6, minmax(80px, 1fr));
+      gap: 8px 8px;
+    }
+
+    .desk-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 2px 4px;
+      border-radius: 14px;
+    }
+
+    .desk-slot:hover {
+      transform: translateY(-4px);
+    }
+
+    .desk-slot.selected {
+      transform: translateY(-6px) scale(1.05);
+      background: rgba(255, 224, 71, 0.45);
+      box-shadow: 0 0 0 3px #facc15;
+    }
+
+    .desk-slot.comparing {
+      background: rgba(253, 224, 71, 0.55);
+      box-shadow: 0 0 0 3px #eab308;
+      transform: scale(1.06);
+    }
+
+    .desk-slot.swapping {
+      animation: deskSwapBounce 0.42s ease;
+    }
+
+    @keyframes deskSwapBounce {
+      0% { transform: scale(1); }
+      40% { transform: translateY(-14px) scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .student-enter-anim {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .roll-pill {
+      background: linear-gradient(180deg, #2563eb 0%, var(--blue-badge) 100%);
+      color: #ffffff;
+      border: 2.8px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 1px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 2.5px 0 var(--ink-dark);
+      margin-bottom: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .roll-pill.empty-pill {
+      background: #e2e8f0;
+      color: #64748b;
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .roll-pill.selected-pill {
+      background: #facc15;
+      color: var(--ink-dark);
+    }
+
+    .prio-tag {
+      background: #fef08a;
+      color: #991b1b;
+      border-radius: 999px;
+      padding: 0 5px;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+
+    .desk-wooden-top {
+      width: 108px;
+      height: 22px;
+      background: linear-gradient(180deg, #b87438 0%, #995822 100%);
+      border: 3px solid var(--ink-dark);
+      border-radius: 7px;
+      margin-top: -5px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 3px 0 rgba(29, 36, 54, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desk-wooden-top.compact {
+      width: 84px;
+      height: 18px;
+    }
+
+    .desk-seat-index {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #ffedd5;
+      letter-spacing: 0.04em;
+    }
+
+    .desk-legs {
+      width: 90px;
+      height: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .desk-legs.compact {
+      width: 70px;
+      height: 8px;
+    }
+
+    .desk-leg {
+      width: 9px;
+      height: 100%;
+      background: #6c3c16;
+      border-left: 2.5px solid var(--ink-dark);
+      border-right: 2.5px solid var(--ink-dark);
+      border-bottom: 2.5px solid var(--ink-dark);
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* Right Panel: TEMP STACK (LIFO) */
+    .stack-panel {
+      background: var(--cream-card);
+      border: 4px solid var(--ink-dark);
+      border-radius: 22px;
+      padding: 10px 12px 12px 12px;
+      box-shadow: 0 6px 0 var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .stack-header-pill {
+      background: linear-gradient(180deg, #1294a8 0%, var(--teal-pill) 100%);
+      color: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 3px 0 var(--ink-dark);
+      margin-top: -22px;
+    }
+
+    .score-pill {
+      width: 100%;
+      background: linear-gradient(180deg, #7c5dfa 0%, var(--purple-pill) 100%);
+      color: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 4px 12px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 0 var(--ink-dark);
+    }
+
+    .ops-badge {
+      width: 100%;
+      background: #f1f5f9;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-dark);
+    }
+
+    .stack-well {
+      width: 100%;
+      min-height: 158px;
+      max-height: 195px;
+      overflow-y: auto;
+      border: 3.5px dashed #b97a3d;
+      border-radius: 16px;
+      background: #fff8e7;
+      padding: 8px;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .stack-empty-text {
+      margin: auto;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #9c622b;
+      letter-spacing: 0.04em;
+    }
+
+    .stack-item-card {
+      width: 100%;
+      background: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 11px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 0 var(--ink-dark);
+      animation: stackPushAnim 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stack-item-card.top-item {
+      background: #fde047;
+      border-color: var(--ink-dark);
+    }
+
+    @keyframes stackPushAnim {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lifo-footer {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #6c431d;
+      letter-spacing: 0.06em;
+    }
+
+    /* Bottom DSA Toolbox Buttons */
+    .toolbox-dock {
+      position: relative;
+      z-index: 10;
+      padding: 6px 18px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dsa-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .dsa-btn {
+      min-width: 138px;
+      padding: 10px 20px;
+      border: 3.5px solid var(--ink-dark);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 1.5px 1.5px 0 var(--ink-dark), -1px -1px 0 var(--ink-dark), 1px -1px 0 var(--ink-dark), -1px 1px 0 var(--ink-dark);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dsa-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .dsa-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink-dark) !important;
+    }
+
+    .dsa-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    .btn-push {
+      background: linear-gradient(180deg, #34d66b 0%, var(--green-btn) 100%);
+      box-shadow: 0 5px 0 var(--green-btn-dark), 0 7px 0 var(--ink-dark);
+    }
+
+    .btn-pop {
+      background: linear-gradient(180deg, #ff5b5e 0%, var(--red-btn) 100%);
+      box-shadow: 0 5px 0 var(--red-btn-dark), 0 7px 0 var(--ink-dark);
+    }
+
+    .btn-enqueue {
+      background: linear-gradient(180deg, #5cc6ff 0%, var(--sky-btn) 100%);
+      box-shadow: 0 5px 0 var(--sky-btn-dark), 0 7px 0 var(--ink-dark);
+    }
+
+    .btn-dequeue {
+      background: linear-gradient(180deg, #b088ff 0%, var(--violet-btn) 100%);
+      box-shadow: 0 5px 0 var(--violet-btn-dark), 0 7px 0 var(--ink-dark);
+    }
+
+    .btn-swap {
+      background: linear-gradient(180deg, #ffb347 0%, var(--amber-btn) 100%);
+      box-shadow: 0 5px 0 var(--amber-btn-dark), 0 7px 0 var(--ink-dark);
+    }
+
+    /* Modals (Home Screen & Result Screen) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--cream-card);
+      border: 4.5px solid var(--ink-dark);
+      border-radius: 26px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 0 var(--ink-dark);
+      position: relative;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-banner {
+      background: linear-gradient(180deg, #ff7e29 0%, var(--orange-banner) 100%);
+      color: #ffffff;
+      border: 3.5px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 8px 26px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      text-align: center;
+      text-shadow: 2px 2px 0 var(--ink-dark);
+      box-shadow: 0 4px 0 var(--ink-dark);
+      margin: 0 auto 14px auto;
+      width: fit-content;
+    }
+
+    .rules-box {
+      background: #e0f2fe;
+      border: 3px solid var(--ink-dark);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stage-card {
+      background: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 16px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.14s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 4px 0 var(--ink-dark);
+    }
+
+    .stage-card:hover {
+      background: #fef9c3;
+      transform: translateY(-2px);
+    }
+
+    .stage-card.active-stage-card {
+      background: #fde047;
+    }
+
+    .stage-tag {
+      display: inline-block;
+      background: var(--purple-pill);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .config-bar {
+      background: #fef3c7;
+      border: 3px solid var(--ink-dark);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--ink-dark);
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--purple-pill);
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .upper-wall {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .window-column {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .right-column {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .classroom-middle {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .teacher-zone {
+        flex-direction: row;
+        gap: 12px;
+      }
+      .stack-panel {
+        width: 100%;
+        max-width: 420px;
+      }
+      .stack-well {
+        min-height: 95px;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .desks-grid {
+        grid-template-columns: repeat(4, minmax(84px, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .desks-grid {
+        grid-template-columns: repeat(2, minmax(110px, 1fr));
+      }
+      .dsa-btn {
+        min-width: 112px;
+        padding: 8px 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="game-shell">
+    <div class="wood-grooves"></div>
+
+    <!-- Top Header -->
+    <header class="top-bar">
+      <button id="homeBtn" class="pill-white-btn" title="Open Stages & Settings">
+        HOME SCREEN
+      </button>
+
+      <div class="title-banner">CLASSROOM CHAOS</div>
+
+      <div class="top-right-controls">
+        <span id="stageBadge" class="stage-badge">Stage 2: Arrangement</span>
+        <button id="soundToggleBtn" class="pill-white-btn" title="Toggle Sound Effects">
+          🔊 SFX
+        </button>
+      </div>
+    </header>
+
+    <!-- Upper Wall: Window + Timer | Chalkboard | Wall Clock -->
+    <section class="upper-wall">
+      <!-- Left: Classroom Window & Countdown Timer -->
+      <div class="window-column">
+        <div class="classroom-window" aria-label="Classroom Window">
+          <div class="window-pane-v"></div>
+          <div class="window-pane-h"></div>
+          <svg viewBox="0 0 150 115" width="100%" height="100%">
+            <!-- Sun -->
+            <g class="sun-spin">
+              <circle cx="42" cy="34" r="16" fill="#ffd43b" stroke="#1d2436" stroke-width="3" />
+              <line x1="42" y1="10" x2="42" y2="15" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="42" y1="53" x2="42" y2="58" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="18" y1="34" x2="23" y2="34" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="61" y1="34" x2="66" y2="34" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="25" y1="17" x2="29" y2="21" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="55" y1="47" x2="59" y2="51" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="59" y1="17" x2="55" y2="21" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <line x1="25" y1="51" x2="29" y2="47" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+              <!-- Cute Sun Face -->
+              <circle cx="37" cy="32" r="2" fill="#1d2436" />
+              <circle cx="47" cy="32" r="2" fill="#1d2436" />
+              <path d="M37 38 Q42 43 47 38" fill="none" stroke="#1d2436" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+            <!-- Cloud -->
+            <g class="cloud-drift">
+              <path d="M72 78 Q65 78 65 71 Q65 65 72 64 Q75 56 85 56 Q95 56 98 64 Q106 64 106 71 Q106 78 98 78 Z" fill="#ffffff" stroke="#1d2436" stroke-width="2.5" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="timerDisplay" class="timer-pill">00:60</div>
+      </div>
+
+      <!-- Center: Green Chalkboard -->
+      <div class="chalkboard-frame">
+        <div class="chalkboard-inner">
+          <h2 id="challengeTitle" class="chalk-title">TEACHER'S CHALLENGE</h2>
+          <p id="challengeDesc" class="chalk-subtitle">Arrange the roll numbers: 1 &gt; 2 &gt; 3 ... &gt; 8</p>
+
+          <!-- Array Tiles -->
+          <div id="chalkArrayRow" class="array-row"></div>
+
+          <!-- Dynamic Stage Action Strip (Search / Sorting Controls) -->
+          <div id="chalkActionBar" class="chalk-action-bar"></div>
+        </div>
+      </div>
+
+      <!-- Right: Analog Wall Clock -->
+      <div class="right-column">
+        <div class="wall-clock" aria-label="Classroom Clock">
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#1d2436" stroke-width="3" />
+            <!-- Tick marks -->
+            <line x1="50" y1="10" x2="50" y2="17" stroke="#1d2436" stroke-width="3" stroke-linecap="round" />
+            <line x1="50" y1="83" x2="50" y2="90" stroke="#1d2436" stroke-width="3" stroke-linecap="round" />
+            <line x1="10" y1="50" x2="17" y2="50" stroke="#1d2436" stroke-width="3" stroke-linecap="round" />
+            <line x1="83" y1="50" x2="90" y2="50" stroke="#1d2436" stroke-width="3" stroke-linecap="round" />
+            <!-- Hands -->
+            <line id="clockHourHand" x1="50" y1="50" x2="50" y2="26" stroke="#1d2436" stroke-width="4" stroke-linecap="round" />
+            <line id="clockMinHand" x1="50" y1="50" x2="72" y2="58" stroke="#1d2436" stroke-width="3" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="4" fill="#ef3e42" stroke="#1d2436" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Middle Playfield: Teacher | Queue + Desks | Temp Stack -->
+    <main class="classroom-middle">
+      <!-- Left: Animated Teacher with Pointer -->
+      <aside class="teacher-zone">
+        <div id="teacherHint" class="speech-toast">
+          Click seats to select, then SWAP or PUSH!
+        </div>
+        <div class="teacher-svg-wrap">
+          <svg viewBox="0 0 160 220" width="142" height="196" aria-label="Teacher Character">
+            <!-- Pointer Stick -->
+            <line x1="108" y1="128" x2="154" y2="14" stroke="#7b4a21" stroke-width="5.5" stroke-linecap="round" />
+            <line x1="108" y1="128" x2="154" y2="14" stroke="#1d2436" stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Hair Buns -->
+            <circle cx="38" cy="74" r="14" fill="#2d3142" stroke="#1d2436" stroke-width="3.5" />
+            <circle cx="102" cy="74" r="14" fill="#2d3142" stroke="#1d2436" stroke-width="3.5" />
+            <!-- Hair Top -->
+            <path d="M40 76 C40 42, 100 42, 100 76 Z" fill="#2d3142" stroke="#1d2436" stroke-width="3.5" />
+            <!-- Face -->
+            <circle cx="70" cy="82" r="28" fill="#f7c8a5" stroke="#1d2436" stroke-width="3.5" />
+            <!-- Hair Bangs -->
+            <path d="M44 74 Q58 58 70 72 Q82 58 96 74 Q92 50 70 50 Q48 50 44 74 Z" fill="#2d3142" stroke="#1d2436" stroke-width="3" />
+            <!-- Glasses -->
+            <circle cx="59" cy="82" r="10" fill="#ffffff" stroke="#1d2436" stroke-width="3" />
+            <circle cx="81" cy="82" r="10" fill="#ffffff" stroke="#1d2436" stroke-width="3" />
+            <line x1="69" y1="82" x2="71" y2="82" stroke="#1d2436" stroke-width="3" />
+            <!-- Eyes -->
+            <circle cx="60" cy="82" r="3.5" fill="#1d2436" />
+            <circle cx="80" cy="82" r="3.5" fill="#1d2436" />
+            <!-- Cheeks & Smile -->
+            <circle cx="51" cy="91" r="3.5" fill="#f48c8c" opacity="0.7" />
+            <circle cx="89" cy="91" r="3.5" fill="#f48c8c" opacity="0.7" />
+            <path d="M63 94 Q70 101 77 94" fill="none" stroke="#1d2436" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Arms -->
+            <path d="M48 118 L34 152" stroke="#f7c8a5" stroke-width="10" stroke-linecap="round" />
+            <path d="M48 118 L34 152" stroke="#1d2436" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M92 118 L108 130" stroke="#f7c8a5" stroke-width="10" stroke-linecap="round" />
+
+            <!-- Purple Dress / Tunic -->
+            <path d="M48 112 L92 112 L98 168 L42 168 Z" fill="#7c3aed" stroke="#1d2436" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Collar -->
+            <path d="M60 112 L70 122 L80 112" fill="#ffffff" stroke="#1d2436" stroke-width="2.5" />
+
+            <!-- Legs & Shoes -->
+            <rect x="54" y="168" width="9" height="22" fill="#f7c8a5" stroke="#1d2436" stroke-width="3" />
+            <rect x="77" y="168" width="9" height="22" fill="#f7c8a5" stroke="#1d2436" stroke-width="3" />
+            <rect x="49" y="187" width="16" height="9" rx="4" fill="#1d2436" />
+            <rect x="75" y="187" width="16" height="9" rx="4" fill="#1d2436" />
+          </svg>
+        </div>
+        <div class="teacher-badge">TEACHER</div>
+      </aside>
+
+      <!-- Center: FIFO Entry Queue + Student Desks -->
+      <section class="classroom-arena">
+        <!-- Entry Queue Strip -->
+        <div class="queue-strip">
+          <div class="queue-label">
+            <span>🚪 ENTRY QUEUE (FIFO):</span>
+          </div>
+          <div id="entryQueueList" class="queue-items"></div>
+        </div>
+
+        <!-- Desks Grid -->
+        <div id="desksGrid" class="desks-grid"></div>
+      </section>
+
+      <!-- Right: TEMP STACK (LIFO) -->
+      <aside class="stack-panel">
+        <div class="stack-header-pill">TEMP STACK</div>
+        <div id="scoreDisplay" class="score-pill">Score: 0</div>
+        <div class="ops-badge">
+          <span>DSA Ops: <strong id="opsCountDisplay">0</strong></span>
+          <span id="opsLimitDisplay">Limit: ∞</span>
+        </div>
+
+        <div id="tempStackWell" class="stack-well">
+          <div class="stack-empty-text">EMPTY</div>
+        </div>
+
+        <div class="lifo-footer">LIFO</div>
+      </aside>
+    </main>
+
+    <!-- Bottom DSA Toolbox Dock -->
+    <footer class="toolbox-dock">
+      <div class="dsa-buttons-row">
+        <button id="btnPush" class="dsa-btn btn-push" title="Move selected seated student to Temp Stack (LIFO)">
+          PUSH
+        </button>
+        <button id="btnPop" class="dsa-btn btn-pop" title="Pop top student from Temp Stack into selected empty seat">
+          POP
+        </button>
+        <button id="btnEnqueue" class="dsa-btn btn-enqueue" title="Add a waiting student to the rear of the Entry Queue">
+          ENQUEUE
+        </button>
+        <button id="btnDequeue" class="dsa-btn btn-dequeue" title="Admit front student from Entry Queue into an empty seat (FIFO)">
+          DEQUEUE
+        </button>
+        <button id="btnSwap" class="dsa-btn btn-swap" title="Swap two selected seats in the classroom array">
+          SWAP
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Home Screen / Stage Selection Modal -->
+  <div id="homeModal" class="modal-backdrop active">
+    <div class="modal-card">
+      <div class="modal-banner">CLASSROOM CHAOS — DSA CHALLENGE</div>
+
+      <div class="rules-box">
+        <strong>🏫 Story &amp; DSA Rules:</strong> Students enter your classroom in random order. Instead of dragging them blindly, use authentic data structure operations:
+        <strong>ENQUEUE / DEQUEUE</strong> (FIFO Entry Queue), <strong>PUSH / POP</strong> (LIFO Temporary Stack), <strong>SWAP</strong> (Array sorting), and <strong>Binary Search</strong> (unlocked once sorted!).
+      </div>
+
+      <div class="stages-grid" id="stageCardsContainer"></div>
+
+      <div class="config-bar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <label for="seatCountInput" style="font-weight:800; font-size:0.95rem;">
+            🪑 Classroom Seats (N: 5–30):
+          </label>
+          <input id="seatCountInput" type="range" min="5" max="30" value="8" style="accent-color:#6c4ce6; cursor:pointer;" />
+          <span id="seatCountVal" style="background:#1d2436; color:#fff; padding:2px 10px; border-radius:999px; font-family:'Fredoka',sans-serif; font-weight:700;">8</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="highScoreBanner" style="font-weight:800; font-size:0.88rem; color:#92400e;">🏆 Best Score: 0</span>
+          <button id="startStageBtn" class="dsa-btn btn-push" style="min-width:160px; padding:8px 20px;">
+            START STAGE ▶
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result / Victory / Game Over Modal -->
+  <div id="resultModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:540px; text-align:center;">
+      <div id="resultBanner" class="modal-banner">CHALLENGE COMPLETE!</div>
+      <p id="resultMessage" style="font-weight:700; font-size:1rem; margin:6px 0 12px 0; color:#334155;"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="resTime" class="stat-val">00:45</div>
+          <div class="stat-lbl">Time Remaining</div>
+        </div>
+        <div class="stat-box">
+          <div id="resOps" class="stat-val">6</div>
+          <div class="stat-lbl">DSA Operations</div>
+        </div>
+        <div class="stat-box">
+          <div id="resScore" class="stat-val">1250</div>
+          <div class="stat-lbl">Final Score</div>
+        </div>
+      </div>
+
+      <div id="resHighScoreNote" style="font-weight:800; color:#b45309; margin-bottom:14px; font-size:0.92rem;"></div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button id="replayBtn" class="pill-white-btn">↻ Replay Stage</button>
+        <button id="nextStageBtn" class="dsa-btn btn-push" style="min-width:155px; padding:8px 18px;">Next Stage ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Game 9: Classroom Chaos (The DSA Arrangement Challenge)
+     * Implements Array, FIFO Queue, LIFO Stack, Sorting Visualizers, and Binary Search.
+     */
+    (function () {
+      // --- Sound Synthesizer (Web Audio API) ---
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function playTone(freq, type = 'sine', duration = 0.12, delay = 0) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + delay);
+          osc.stop(audioCtx.currentTime + delay + duration);
+        } catch (e) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      const SFX = {
+        select: () => playTone(520, 'triangle', 0.08),
+        push: () => { playTone(380, 'sine', 0.09, 0); playTone(580, 'sine', 0.12, 0.07); },
+        pop: () => { playTone(580, 'sine', 0.09, 0); playTone(360, 'sine', 0.12, 0.07); },
+        enqueue: () => playTone(440, 'triangle', 0.1),
+        dequeue: () => { playTone(460, 'triangle', 0.08, 0); playTone(660, 'triangle', 0.11, 0.06); },
+        swap: () => { playTone(420, 'sine', 0.08, 0); playTone(560, 'sine', 0.08, 0.07); playTone(490, 'sine', 0.09, 0.14); },
+        error: () => { playTone(210, 'sawtooth', 0.14, 0); playTone(170, 'sawtooth', 0.18, 0.12); },
+        win: () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, 'triangle', 0.18, idx * 0.1));
+        }
+      };
+
+      // --- Student Avatar Color Palettes ---
+      const SHIRT_COLORS = ['#3b82f6', '#ec4899', '#22c55e', '#f97316', '#a855f7', '#14b8a6', '#ef4444', '#eab308'];
+      const HAIR_COLORS = ['#3b2f2f', '#1e293b', '#7c4a21', '#4a3525', '#292524'];
+      const SKIN_TONES = ['#fbd3b4', '#f3c19d', '#d99b72', '#8d5524', '#c68642'];
+
+      function createStudent(roll, priority = null) {
+        const idx = roll % SHIRT_COLORS.length;
+        return {
+          id: `stu-${roll}-${Math.random().toString(36).slice(2, 6)}`,
+          roll,
+          priority: priority !== null ? priority : ((roll * 7) % 9) + 1,
+          shirt: SHIRT_COLORS[idx],
+          hair: HAIR_COLORS[roll % HAIR_COLORS.length],
+          skin: SKIN_TONES[roll % SKIN_TONES.length],
+          pigtails: roll % 2 === 0
+        };
+      }
+
+      // --- Stage Definitions ---
+      const STAGES = [
+        {
+          id: 1,
+          tag: 'STAGE 1 • FIFO QUEUE',
+          title: 'Stage 1: New Students',
+          shortDesc: 'Admit waiting students from the Entry Queue into empty classroom seats using ENQUEUE & DEQUEUE.',
+          timeLimit: 60,
+          opLimit: null
+        },
+        {
+          id: 2,
+          tag: 'STAGE 2 • ARRAY + STACK',
+          title: 'Stage 2: Arrangement',
+          shortDesc: 'Arrange seated students in ascending roll order (1 > 2 > ... > N) using SWAP and the TEMP STACK.',
+          timeLimit: 60,
+          opLimit: null
+        },
+        {
+          id: 3,
+          tag: 'STAGE 3 • SEARCHING',
+          title: 'Stage 3: Examination Day',
+          shortDesc: 'Sort the class first, then locate the target roll using Linear Search & Binary Search!',
+          timeLimit: 75,
+          opLimit: null
+        },
+        {
+          id: 4,
+          tag: 'STAGE 4 • EMERGENCY',
+          title: 'Stage 4: Emergency Drills',
+          shortDesc: 'Timed special orders: Even-first (stable), Reverse seating, Descending, or Priority Score!',
+          timeLimit: 65,
+          opLimit: null
+        },
+        {
+          id: 5,
+          tag: 'STAGE 5 • BOSS PUZZLE',
+          title: "Stage 5: Principal's Challenge",
+          shortDesc: 'Admit queued latecomers, sort all seats within a strict operation limit, and pass Binary Search!',
+          timeLimit: 75,
+          opLimit: 18
+        },
+        {
+          id: 6,
+          tag: 'BONUS • SORT LAB',
+          title: 'Sorting Visualizer Lab',
+          shortDesc: 'Watch Bubble, Selection, Insertion, Merge & Quick Sort animate comparisons and swaps live.',
+          timeLimit: 99,
+          opLimit: null
+        }
+      ];
+
+      // --- Game State ---
+      const state = {
+        stageId: 2,
+        seatCount: 8,
+        seats: [], // Array of Student | null
+        queue: [], // FIFO Array of Student
+        stack: [], // LIFO Array of Student
+        selectedSeats: [], // Selected seat indices (max 2)
+        score: 0,
+        ops: 0,
+        opLimit: null,
+        timeLeft: 60,
+        maxTime: 60,
+        timerInterval: null,
+        isRunning: false,
+        // Stage 3 / 5 Search State
+        searchTarget: null,
+        searchPhase: 'sort', // 'sort' | 'linear' | 'binary' | 'done'
+        searchCursor: -1,
+        bLow: 0,
+        bHigh: 0,
+        bMid: -1,
+        bVisited: new Set(),
+        // Stage 4 Emergency Sub-mode
+        emergencyMode: 'even-odd', // 'even-odd' | 'descending' | 'reverse' | 'priority'
+        emergencyTargetOrder: [],
+        // Stage 6 Sorting Visualizer State
+        comparingIndices: [],
+        swappingIndices: [],
+        sortedIndices: new Set(),
+        isSortingAnim: false,
+        sortAbort: false
+      };
+
+      // --- DOM References ---
+      const el = {
+        homeBtn: document.getElementById('homeBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        stageBadge: document.getElementById('stageBadge'),
+        timerDisplay: document.getElementById('timerDisplay'),
+        clockHourHand: document.getElementById('clockHourHand'),
+        clockMinHand: document.getElementById('clockMinHand'),
+        challengeTitle: document.getElementById('challengeTitle'),
+        challengeDesc: document.getElementById('challengeDesc'),
+        chalkArrayRow: document.getElementById('chalkArrayRow'),
+        chalkActionBar: document.getElementById('chalkActionBar'),
+        teacherHint: document.getElementById('teacherHint'),
+        entryQueueList: document.getElementById('entryQueueList'),
+        desksGrid: document.getElementById('desksGrid'),
+        scoreDisplay: document.getElementById('scoreDisplay'),
+        opsCountDisplay: document.getElementById('opsCountDisplay'),
+        opsLimitDisplay: document.getElementById('opsLimitDisplay'),
+        tempStackWell: document.getElementById('tempStackWell'),
+        btnPush: document.getElementById('btnPush'),
+        btnPop: document.getElementById('btnPop'),
+        btnEnqueue: document.getElementById('btnEnqueue'),
+        btnDequeue: document.getElementById('btnDequeue'),
+        btnSwap: document.getElementById('btnSwap'),
+        homeModal: document.getElementById('homeModal'),
+        stageCardsContainer: document.getElementById('stageCardsContainer'),
+        seatCountInput: document.getElementById('seatCountInput'),
+        seatCountVal: document.getElementById('seatCountVal'),
+        highScoreBanner: document.getElementById('highScoreBanner'),
+        startStageBtn: document.getElementById('startStageBtn'),
+        resultModal: document.getElementById('resultModal'),
+        resultBanner: document.getElementById('resultBanner'),
+        resultMessage: document.getElementById('resultMessage'),
+        resTime: document.getElementById('resTime'),
+        resOps: document.getElementById('resOps'),
+        resScore: document.getElementById('resScore'),
+        resHighScoreNote: document.getElementById('resHighScoreNote'),
+        replayBtn: document.getElementById('replayBtn'),
+        nextStageBtn: document.getElementById('nextStageBtn')
+      };
+
+      // --- High Score Storage ---
+      function getHighScore() {
+        return parseInt(localStorage.getItem('classroom_chaos_highscore') || '0', 10);
+      }
+      function saveHighScore(score) {
+        const prev = getHighScore();
+        if (score > prev) {
+          localStorage.setItem('classroom_chaos_highscore', String(score));
+          return true;
+        }
+        return false;
+      }
+
+      // --- Utility: Shuffle Array ---
+      function shuffled(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        // Guarantee not already sorted
+        if (copy.length > 1 && copy.every((v, i) => i === 0 || copy[i - 1].roll < v.roll)) {
+          [copy[0], copy[1]] = [copy[1], copy[0]];
+        }
+        return copy;
+      }
+
+      // --- Generate Cartoon Student SVG ---
+      function renderStudentSVG(student, compact = false) {
+        const w = compact ? 52 : 66;
+        const h = compact ? 50 : 64;
+        return `
+          <svg viewBox="0 0 80 76" width="${w}" height="${h}" aria-label="Student Roll ${student.roll}">
+            ${student.pigtails ? `
+              <circle cx="18" cy="36" r="9" fill="${student.hair}" stroke="#1d2436" stroke-width="3" />
+              <circle cx="62" cy="36" r="9" fill="${student.hair}" stroke="#1d2436" stroke-width="3" />
+            ` : ''}
+            <!-- Hair -->
+            <path d="M20 38 C20 12, 60 12, 60 38 Z" fill="${student.hair}" stroke="#1d2436" stroke-width="3" />
+            <!-- Head -->
+            <circle cx="40" cy="38" r="19" fill="${student.skin}" stroke="#1d2436" stroke-width="3" />
+            <!-- Bangs -->
+            <path d="M22 33 Q31 22 40 31 Q49 22 58 33 Q55 18 40 18 Q25 18 22 33 Z" fill="${student.hair}" stroke="#1d2436" stroke-width="2.5" />
+            <!-- Glasses / Eyes -->
+            <circle cx="33" cy="38" r="6" fill="#ffffff" stroke="#1d2436" stroke-width="2.5" />
+            <circle cx="47" cy="38" r="6" fill="#ffffff" stroke="#1d2436" stroke-width="2.5" />
+            <circle cx="34" cy="38" r="2.5" fill="#1d2436" />
+            <circle cx="46" cy="38" r="2.5" fill="#1d2436" />
+            <!-- Smile -->
+            <path d="M35 47 Q40 52 45 47" fill="none" stroke="#1d2436" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Torso -->
+            <path d="M24 57 Q40 52 56 57 L60 74 L20 74 Z" fill="${student.shirt}" stroke="#1d2436" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // --- Render Home Screen Stage Cards ---
+      function renderStageCards() {
+        el.highScoreBanner.textContent = `🏆 Best Score: ${getHighScore()}`;
+        el.stageCardsContainer.innerHTML = STAGES.map(st => `
+          <div class="stage-card ${state.stageId === st.id ? 'active-stage-card' : ''}" data-stage="${st.id}">
+            <div>
+              <span class="stage-tag">${st.tag}</span>
+              <h3 style="margin:6px 0 4px 0; font-family:'Fredoka',sans-serif; font-size:1.05rem;">${st.title}</h3>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.35;">${st.shortDesc}</p>
+            </div>
+            <div style="font-size:0.78rem; font-weight:800; color:#1e4ed8;">
+              ⏱ ${st.timeLimit}s ${st.opLimit ? `• Max ${st.opLimit} Ops` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        el.stageCardsContainer.querySelectorAll('.stage-card').forEach(card => {
+          card.addEventListener('click', () => {
+            SFX.select();
+            state.stageId = parseInt(card.dataset.stage, 10);
+            renderStageCards();
+          });
+        });
+      }
+
+      // --- Initialize Stage ---
+      function initStage(stageId) {
+        clearInterval(state.timerInterval);
+        state.sortAbort = true;
+        state.isSortingAnim = false;
+        state.stageId = stageId;
+        state.seatCount = parseInt(el.seatCountInput.value, 10) || 8;
+        state.selectedSeats = [];
+        state.stack = [];
+        state.queue = [];
+        state.ops = 0;
+        state.comparingIndices = [];
+        state.swappingIndices = [];
+        state.sortedIndices = new Set();
+
+        const stageMeta = STAGES.find(s => s.id === stageId) || STAGES[1];
+        state.timeLeft = stageMeta.timeLimit;
+        state.maxTime = stageMeta.timeLimit;
+        state.opLimit = stageId === 5 ? Math.max(14, state.seatCount * 2 + 2) : null;
+        state.isRunning = true;
+
+        el.stageBadge.textContent = stageMeta.title;
+        el.resultModal.classList.remove('active');
+
+        const N = state.seatCount;
+        // Build classic 8-seat order matching Page 10 illustration when N === 8
+        const baseRolls = N === 8
+          ? [5, 2, 8, 1, 7, 3, 6, 4]
+          : shuffled(Array.from({ length: N }, (_, i) => ({ roll: i + 1 }))).map(o => o.roll);
+
+        const allStudents = baseRolls.map((r, idx) => createStudent(r, ((r * 3 + idx) % 9) + 1));
+
+        if (stageId === 1) {
+          // Stage 1: New Students — half in queue, rest arrive on ENQUEUE, seats start empty
+          state.seats = Array(N).fill(null);
+          const initialInQueue = Math.min(4, N);
+          state.queue = allStudents.slice(0, initialInQueue);
+          state.pendingArrivals = allStudents.slice(initialInQueue);
+          setTeacherHint('Press DEQUEUE to seat the FRONT student, or ENQUEUE new arrivals!');
+        } else if (stageId === 2) {
+          // Stage 2: Classic Arrangement
+          state.seats = allStudents;
+          state.pendingArrivals = [];
+          setTeacherHint('Select 2 seats to SWAP, or PUSH a student to the Temp Stack!');
+        } else if (stageId === 3) {
+          // Stage 3: Examination Day (Sort first, then Linear & Binary Search)
+          state.seats = allStudents;
+          state.pendingArrivals = [];
+          state.searchTarget = allStudents[Math.floor(Math.random() * N)].roll;
+          state.searchPhase = 'sort';
+          state.searchCursor = -1;
+          state.bLow = 0;
+          state.bHigh = N - 1;
+          state.bMid = -1;
+          state.bVisited = new Set();
+          setTeacherHint(`Sort ascending first! Then search for Roll #${state.searchTarget}.`);
+        } else if (stageId === 4) {
+          // Stage 4: Emergency Drills
+          state.seats = allStudents;
+          state.pendingArrivals = [];
+          const modes = ['even-odd', 'descending', 'reverse', 'priority'];
+          state.emergencyMode = modes[Math.floor(Math.random() * modes.length)];
+          computeEmergencyTarget();
+          setTeacherHint('Emergency drill! Match the chalkboard target order fast!');
+        } else if (stageId === 5) {
+          // Stage 5: Principal's Challenge (2 students in queue, rest seated, op limit + binary search)
+          const seated = allStudents.slice(0, N - 2);
+          const queued = allStudents.slice(N - 2);
+          state.seats = [...seated, null, null];
+          state.queue = queued;
+          state.pendingArrivals = [];
+          state.searchTarget = allStudents[Math.floor(Math.random() * N)].roll;
+          state.searchPhase = 'sort';
+          state.bLow = 0;
+          state.bHigh = N - 1;
+          state.bMid = -1;
+          state.bVisited = new Set();
+          setTeacherHint(`Dequeue 2 students, sort in ≤${state.opLimit} ops, then Binary Search #${state.searchTarget}!`);
+        } else if (stageId === 6) {
+          // Stage 6: Sorting Visualizer Lab
+          state.seats = allStudents;
+          state.pendingArrivals = [];
+          setTeacherHint('Pick a sorting algorithm on the chalkboard to watch step-by-step!');
+        }
+
+        updateChallengeHeader();
+        renderAll();
+        startTimer();
+      }
+
+      function computeEmergencyTarget() {
+        const list = [...state.seats];
+        if (state.emergencyMode === 'even-odd') {
+          const evens = list.filter(s => s.roll % 2 === 0).map(s => s.roll);
+          const odds = list.filter(s => s.roll % 2 !== 0).map(s => s.roll);
+          state.emergencyTargetOrder = [...evens, ...odds];
+        } else if (state.emergencyMode === 'descending') {
+          state.emergencyTargetOrder = list.map(s => s.roll).sort((a, b) => b - a);
+        } else if (state.emergencyMode === 'reverse') {
+          state.emergencyTargetOrder = list.map(s => s.roll).reverse();
+        } else if (state.emergencyMode === 'priority') {
+          // Lower priority number = higher priority; tie-break by roll number
+          state.emergencyTargetOrder = [...list]
+            .sort((a, b) => a.priority - b.priority || a.roll - b.roll)
+            .map(s => s.roll);
+        }
+      }
+
+      function setTeacherHint(msg) {
+        el.teacherHint.textContent = msg;
+      }
+
+      function updateChallengeHeader() {
+        const N = state.seatCount;
+        if (state.stageId === 1) {
+          el.challengeTitle.textContent = 'STAGE 1: FIFO ENTRY QUEUE';
+          el.challengeDesc.textContent = `Admit all ${N} students into seats using ENQUEUE & DEQUEUE (Remaining: ${state.queue.length + (state.pendingArrivals?.length || 0)})`;
+        } else if (state.stageId === 2) {
+          el.challengeTitle.textContent = "TEACHER'S CHALLENGE";
+          el.challengeDesc.textContent = `Arrange the roll numbers: 1 > 2 > 3 ... > ${N}`;
+        } else if (state.stageId === 3) {
+          el.challengeTitle.textContent = `EXAMINATION DAY — FIND ROLL #${state.searchTarget}`;
+          if (state.searchPhase === 'sort') {
+            el.challengeDesc.textContent = `Step 1: Sort seats 1 > 2 > ... > ${N} to unlock Binary Search!`;
+          } else if (state.searchPhase === 'linear') {
+            el.challengeDesc.textContent = `Step 2: Run Linear Search O(n) to locate Roll #${state.searchTarget}`;
+          } else {
+            el.challengeDesc.textContent = `Step 3: Run Binary Search O(log n) — Click Step or Mid index!`;
+          }
+        } else if (state.stageId === 4) {
+          el.challengeTitle.textContent = 'EMERGENCY DRILL!';
+          const labels = {
+            'even-odd': `Even rolls first, then Odd (preserve original relative order): [${state.emergencyTargetOrder.join(', ')}]`,
+            'descending': `Arrange in DESCENDING roll order: ${N} > ${N - 1} > ... > 1`,
+            'reverse': `REVERSE the initial seating order: [${state.emergencyTargetOrder.join(', ')}]`,
+            'priority': `Sort by PRIORITY SCORE (lowest P# first): [${state.emergencyTargetOrder.join(', ')}]`
+          };
+          el.challengeDesc.textContent = labels[state.emergencyMode];
+        } else if (state.stageId === 5) {
+          el.challengeTitle.textContent = "PRINCIPAL'S CHALLENGE";
+          el.challengeDesc.textContent = state.searchPhase === 'sort'
+            ? `Seat queue, sort 1..${N} in ≤ ${state.opLimit} ops, then Binary Search #${state.searchTarget}!`
+            : `Sorted! Now Binary Search for Roll #${state.searchTarget} (Low=${state.bLow}, High=${state.bHigh})`;
+        } else if (state.stageId === 6) {
+          el.challengeTitle.textContent = 'DSA SORTING VISUALIZER LAB';
+          el.challengeDesc.textContent = 'Select Bubble, Selection, Insertion, Merge, or Quick Sort below';
+        }
+      }
+
+      // --- Timer ---
+      function startTimer() {
+        clearInterval(state.timerInterval);
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+          if (!state.isRunning) return;
+          state.timeLeft--;
+          updateTimerUI();
+          if (state.timeLeft <= 0) {
+            clearInterval(state.timerInterval);
+            state.isRunning = false;
+            SFX.error();
+            showResultModal(false, "Time's up! The bell rang before the arrangement was finished.");
+          }
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const mins = String(Math.floor(Math.max(0, state.timeLeft) / 60)).padStart(2, '0');
+        const secs = String(Math.max(0, state.timeLeft) % 60).padStart(2, '0');
+        el.timerDisplay.textContent = `${mins}:${secs}`;
+        if (state.timeLeft <= 10 && state.timeLeft > 0) {
+          el.timerDisplay.classList.add('urgent');
+        } else {
+          el.timerDisplay.classList.remove('urgent');
+        }
+        // Rotate clock hands
+        const elapsed = state.maxTime - state.timeLeft;
+        const secAngle = elapsed * 6;
+        const minAngle = elapsed * 0.5;
+        el.clockMinHand.setAttribute('transform', `rotate(${secAngle} 50 50)`);
+        el.clockHourHand.setAttribute('transform', `rotate(${minAngle} 50 50)`);
+      }
+
+      // --- Check Win Conditions ---
+      function isArraySortedAscending() {
+        if (state.stack.length > 0 || state.queue.length > 0) return false;
+        if (state.seats.some(s => s === null)) return false;
+        for (let i = 0; i < state.seats.length; i++) {
+          if (state.seats[i].roll !== i + 1) return false;
+        }
+        return true;
+      }
+
+      function checkStageCompletion() {
+        if (!state.isRunning) return;
+
+        // Check opLimit for Stage 5
+        if (state.opLimit !== null && state.ops > state.opLimit) {
+          clearInterval(state.timerInterval);
+          state.isRunning = false;
+          SFX.error();
+          showResultModal(false, `Operation limit exceeded (${state.ops}/${state.opLimit} ops used)!`);
+          return;
+        }
+
+        if (state.stageId === 1) {
+          const remaining = state.queue.length + (state.pendingArrivals?.length || 0);
+          if (remaining === 0 && state.seats.every(s => s !== null)) {
+            completeStage('All students admitted via FIFO Queue!');
+          }
+        } else if (state.stageId === 2) {
+          if (isArraySortedAscending()) {
+            completeStage('Classroom arranged in perfect ascending order!');
+          }
+        } else if (state.stageId === 3) {
+          if (state.searchPhase === 'sort' && isArraySortedAscending()) {
+            state.searchPhase = 'linear';
+            state.searchCursor = -1;
+            SFX.win();
+            setTeacherHint(`Sorted! Now run Linear Search, then Binary Search for #${state.searchTarget}!`);
+            updateChallengeHeader();
+            renderAll();
+          } else if (state.searchPhase === 'done') {
+            completeStage(`Located Roll #${state.searchTarget} using Linear & Binary Search!`);
+          }
+        } else if (state.stageId === 4) {
+          if (state.stack.length === 0 && state.seats.every(s => s !== null)) {
+            const currentRolls = state.seats.map(s => s.roll);
+            const matches = currentRolls.every((r, idx) => r === state.emergencyTargetOrder[idx]);
+            if (matches) {
+              completeStage(`Emergency Drill (${state.emergencyMode.toUpperCase()}) completed!`);
+            }
+          }
+        } else if (state.stageId === 5) {
+          if (state.searchPhase === 'sort' && isArraySortedAscending()) {
+            state.searchPhase = 'binary';
+            state.bLow = 0;
+            state.bHigh = state.seats.length - 1;
+            state.bMid = Math.floor((state.bLow + state.bHigh) / 2);
+            state.bVisited = new Set();
+            SFX.win();
+            setTeacherHint(`Sorted within budget! Now step through Binary Search for #${state.searchTarget}!`);
+            updateChallengeHeader();
+            renderAll();
+          } else if (state.searchPhase === 'done') {
+            completeStage("Principal's Boss Challenge conquered!");
+          }
+        }
+      }
+
+      function completeStage(msg) {
+        clearInterval(state.timerInterval);
+        state.isRunning = false;
+        const timeBonus = state.timeLeft * 15;
+        const efficiencyBonus = Math.max(100, 800 - state.ops * 25);
+        const stagePoints = timeBonus + efficiencyBonus;
+        state.score += stagePoints;
+        el.scoreDisplay.textContent = `Score: ${state.score}`;
+
+        const isNewRecord = saveHighScore(state.score);
+        SFX.win();
+        launchConfetti();
+        showResultModal(true, msg, isNewRecord);
+      }
+
+      function showResultModal(won, message, isNewRecord = false) {
+        el.resultBanner.textContent = won ? 'CHALLENGE CLEARED!' : 'CHALLENGE FAILED';
+        el.resultBanner.style.background = won
+          ? 'linear-gradient(180deg, #34d66b 0%, #15843b 100%)'
+          : 'linear-gradient(180deg, #ff5b5e 0%, #ab1d21 100%)';
+        el.resultMessage.textContent = message;
+
+        const mins = String(Math.floor(Math.max(0, state.timeLeft) / 60)).padStart(2, '0');
+        const secs = String(Math.max(0, state.timeLeft) % 60).padStart(2, '0');
+        el.resTime.textContent = `${mins}:${secs}`;
+        el.resOps.textContent = String(state.ops);
+        el.resScore.textContent = String(state.score);
+        el.resHighScoreNote.textContent = isNewRecord
+          ? '🎉 NEW HIGH SCORE SAVED!'
+          : `🏆 Personal Best: ${getHighScore()}`;
+
+        el.nextStageBtn.style.display = won && state.stageId < 6 ? 'inline-flex' : 'none';
+        el.resultModal.classList.add('active');
+      }
+
+      // --- DSA Operations ---
+      function recordOp(opName) {
+        state.ops++;
+        el.opsCountDisplay.textContent = String(state.ops);
+        if (state.opLimit !== null) {
+          el.opsLimitDisplay.textContent = `Limit: ${state.ops}/${state.opLimit}`;
+        }
+      }
+
+      function handleSeatClick(idx) {
+        if (state.isSortingAnim) return;
+        SFX.select();
+
+        // In Stage 3/5 Binary Search interactive mode, clicking mid checks binary search step
+        if ((state.stageId === 3 || state.stageId === 5) && state.searchPhase === 'binary') {
+          stepBinarySearch();
+          return;
+        }
+
+        const pos = state.selectedSeats.indexOf(idx);
+        if (pos !== -1) {
+          state.selectedSeats.splice(pos, 1);
+        } else {
+          if (state.selectedSeats.length >= 2) {
+            state.selectedSeats.shift();
+          }
+          state.selectedSeats.push(idx);
+        }
+        renderAll();
+      }
+
+      // PUSH: Selected seated student -> Temp Stack (LIFO)
+      function doPush() {
+        if (state.isSortingAnim) return;
+        if (state.selectedSeats.length !== 1) {
+          SFX.error();
+          setTeacherHint('Select exactly 1 occupied seat to PUSH onto the Temp Stack!');
+          return;
+        }
+        const idx = state.selectedSeats[0];
+        const student = state.seats[idx];
+        if (!student) {
+          SFX.error();
+          setTeacherHint('That seat is already empty!');
+          return;
+        }
+        state.seats[idx] = null;
+        state.stack.push(student);
+        state.selectedSeats = [];
+        recordOp('PUSH');
+        SFX.push();
+        setTeacherHint(`PUSHED Roll #${student.roll} onto Temp Stack (TOP).`);
+        renderAll();
+        checkStageCompletion();
+      }
+
+      // POP: Top of Temp Stack -> Selected empty seat (or first empty seat)
+      function doPop() {
+        if (state.isSortingAnim) return;
+        if (state.stack.length === 0) {
+          SFX.error();
+          setTeacherHint('Temp Stack is EMPTY! Nothing to POP.');
+          return;
+        }
+        let targetIdx = -1;
+        if (state.selectedSeats.length === 1 && state.seats[state.selectedSeats[0]] === null) {
+          targetIdx = state.selectedSeats[0];
+        } else {
+          targetIdx = state.seats.findIndex(s => s === null);
+        }
+        if (targetIdx === -1) {
+          SFX.error();
+          setTeacherHint('No empty seat available! PUSH a student first to free a seat.');
+          return;
+        }
+        const student = state.stack.pop();
+        state.seats[targetIdx] = student;
+        state.selectedSeats = [];
+        recordOp('POP');
+        SFX.pop();
+        setTeacherHint(`POPPED Roll #${student.roll} into Seat [${targetIdx}].`);
+        renderAll();
+        checkStageCompletion();
+      }
+
+      // ENQUEUE: Add arriving student to rear of FIFO Queue
+      function doEnqueue() {
+        if (state.isSortingAnim) return;
+        if (state.pendingArrivals && state.pendingArrivals.length > 0) {
+          const nextStudent = state.pendingArrivals.shift();
+          state.queue.push(nextStudent);
+          recordOp('ENQUEUE');
+          SFX.enqueue();
+          setTeacherHint(`ENQUEUED Roll #${nextStudent.roll} at REAR of Entry Queue.`);
+          updateChallengeHeader();
+          renderAll();
+        } else {
+          SFX.error();
+          setTeacherHint('No more students waiting outside the door!');
+        }
+      }
+
+      // DEQUEUE: Admit front student from FIFO Queue into an empty seat
+      function doDequeue() {
+        if (state.isSortingAnim) return;
+        if (state.queue.length === 0) {
+          SFX.error();
+          setTeacherHint('Entry Queue is empty! Click ENQUEUE if students are waiting.');
+          return;
+        }
+        let targetIdx = -1;
+        if (state.selectedSeats.length === 1 && state.seats[state.selectedSeats[0]] === null) {
+          targetIdx = state.selectedSeats[0];
+        } else {
+          targetIdx = state.seats.findIndex(s => s === null);
+        }
+        if (targetIdx === -1) {
+          SFX.error();
+          setTeacherHint('Classroom is full! No empty seats for DEQUEUE.');
+          return;
+        }
+        const frontStudent = state.queue.shift();
+        state.seats[targetIdx] = frontStudent;
+        state.selectedSeats = [];
+        recordOp('DEQUEUE');
+        SFX.dequeue();
+        setTeacherHint(`DEQUEUED Roll #${frontStudent.roll} into Seat [${targetIdx}] (FIFO).`);
+        updateChallengeHeader();
+        renderAll();
+        checkStageCompletion();
+      }
+
+      // SWAP: Exchange two selected seats in the Array
+      function doSwap() {
+        if (state.isSortingAnim) return;
+        if (state.selectedSeats.length !== 2) {
+          SFX.error();
+          setTeacherHint('Select 2 seats first to SWAP their positions!');
+          return;
+        }
+        const [i, j] = state.selectedSeats;
+        if (!state.seats[i] && !state.seats[j]) {
+          SFX.error();
+          setTeacherHint('Both selected seats are empty!');
+          return;
+        }
+        [state.seats[i], state.seats[j]] = [state.seats[j], state.seats[i]];
+        state.swappingIndices = [i, j];
+        state.selectedSeats = [];
+        recordOp('SWAP');
+        SFX.swap();
+        setTeacherHint(`SWAPPED Seat [${i}] ↔ Seat [${j}].`);
+        renderAll();
+        setTimeout(() => {
+          state.swappingIndices = [];
+          renderAll();
+          checkStageCompletion();
+        }, 380);
+      }
+
+      // --- Stage 3 & 5 Searching Steps ---
+      function stepLinearSearch() {
+        if (state.searchPhase !== 'linear') return;
+        state.searchCursor++;
+        recordOp('LINEAR_STEP');
+        SFX.select();
+        const cur = state.seats[state.searchCursor];
+        if (cur && cur.roll === state.searchTarget) {
+          setTeacherHint(`Linear Search found #${state.searchTarget} at index [${state.searchCursor}] in ${state.searchCursor + 1} checks! Now try Binary Search!`);
+          state.searchPhase = 'binary';
+          state.bLow = 0;
+          state.bHigh = state.seats.length - 1;
+          state.bMid = Math.floor((state.bLow + state.bHigh) / 2);
+          state.bVisited = new Set();
+          SFX.win();
+          updateChallengeHeader();
+        } else {
+          setTeacherHint(`Checked index [${state.searchCursor}] (Roll #${cur?.roll}) ≠ #${state.searchTarget}...`);
+        }
+        renderAll();
+      }
+
+      function stepBinarySearch() {
+        if (state.searchPhase !== 'binary') return;
+        if (state.bLow > state.bHigh) return;
+        const mid = Math.floor((state.bLow + state.bHigh) / 2);
+        state.bMid = mid;
+        state.bVisited.add(mid);
+        recordOp('BINARY_STEP');
+        const midRoll = state.seats[mid].roll;
+
+        if (midRoll === state.searchTarget) {
+          SFX.win();
+          setTeacherHint(`Binary Search found #${state.searchTarget} at mid=[${mid}] in ${state.bVisited.size} probe(s)!`);
+          state.searchPhase = 'done';
+          renderAll();
+          checkStageCompletion();
+          return;
+        } else if (midRoll < state.searchTarget) {
+          SFX.select();
+          setTeacherHint(`mid=[${mid}] (${midRoll}) < ${state.searchTarget} → Search RIGHT half (low = ${mid + 1})`);
+          state.bLow = mid + 1;
+        } else {
+          SFX.select();
+          setTeacherHint(`mid=[${mid}] (${midRoll}) > ${state.searchTarget} → Search LEFT half (high = ${mid - 1})`);
+          state.bHigh = mid - 1;
+        }
+        state.bMid = Math.floor((state.bLow + state.bHigh) / 2);
+        updateChallengeHeader();
+        renderAll();
+      }
+
+      // --- Stage 6: Sorting Visualizer Algorithms ---
+      const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+      async function runSortingDemo(algo) {
+        if (state.isSortingAnim) return;
+        state.sortAbort = false;
+        state.isSortingAnim = true;
+        state.sortedIndices = new Set();
+        state.selectedSeats = [];
+        setTeacherHint(`Running ${algo.toUpperCase()} SORT...`);
+        renderAll();
+
+        const arr = state.seats;
+        const n = arr.length;
+
+        const compare = async (i, j) => {
+          if (state.sortAbort) throw new Error('aborted');
+          state.comparingIndices = [i, j];
+          recordOp('COMPARE');
+          SFX.select();
+          renderAll();
+          await sleep(340);
+        };
+
+        const swap = async (i, j) => {
+          if (state.sortAbort) throw new Error('aborted');
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          state.swappingIndices = [i, j];
+          recordOp('SWAP');
+          SFX.swap();
+          renderAll();
+          await sleep(380);
+          state.swappingIndices = [];
+        };
+
+        try {
+          if (algo === 'bubble') {
+            for (let i = 0; i < n - 1; i++) {
+              for (let j = 0; j < n - i - 1; j++) {
+                await compare(j, j + 1);
+                if (arr[j].roll > arr[j + 1].roll) {
+                  await swap(j, j + 1);
+                }
+              }
+              state.sortedIndices.add(n - 1 - i);
+            }
+            state.sortedIndices.add(0);
+          } else if (algo === 'selection') {
+            for (let i = 0; i < n - 1; i++) {
+              let minIdx = i;
+              for (let j = i + 1; j < n; j++) {
+                await compare(minIdx, j);
+                if (arr[j].roll < arr[minIdx].roll) minIdx = j;
+              }
+              if (minIdx !== i) await swap(i, minIdx);
+              state.sortedIndices.add(i);
+            }
+            state.sortedIndices.add(n - 1);
+          } else if (algo === 'insertion') {
+            state.sortedIndices.add(0);
+            for (let i = 1; i < n; i++) {
+              let j = i;
+              while (j > 0) {
+                await compare(j - 1, j);
+                if (arr[j - 1].roll > arr[j].roll) {
+                  await swap(j - 1, j);
+                  j--;
+                } else {
+                  break;
+                }
+              }
+              for (let k = 0; k <= i; k++) state.sortedIndices.add(k);
+            }
+          } else if (algo === 'quick') {
+            async function quickSort(low, high) {
+              if (low >= high) {
+                if (low >= 0 && low < n) state.sortedIndices.add(low);
+                return;
+              }
+              const pivot = arr[high].roll;
+              let i = low;
+              for (let j = low; j < high; j++) {
+                await compare(j, high);
+                if (arr[j].roll < pivot) {
+                  if (i !== j) await swap(i, j);
+                  i++;
+                }
+              }
+              if (i !== high) await swap(i, high);
+              state.sortedIndices.add(i);
+              await quickSort(low, i - 1);
+              await quickSort(i + 1, high);
+            }
+            await quickSort(0, n - 1);
+          } else if (algo === 'merge') {
+            async function mergeSort(left, right) {
+              if (left >= right) return;
+              const mid = Math.floor((left + right) / 2);
+              await mergeSort(left, mid);
+              await mergeSort(mid + 1, right);
+              const merged = [];
+              let i = left, j = mid + 1;
+              while (i <= mid && j <= right) {
+                await compare(i, j);
+                if (arr[i].roll <= arr[j].roll) {
+                  merged.push(arr[i++]);
+                } else {
+                  merged.push(arr[j++]);
+                }
+              }
+              while (i <= mid) merged.push(arr[i++]);
+              while (j <= right) merged.push(arr[j++]);
+              for (let k = 0; k < merged.length; k++) {
+                if (state.sortAbort) throw new Error('aborted');
+                arr[left + k] = merged[k];
+                state.swappingIndices = [left + k];
+                SFX.push();
+                renderAll();
+                await sleep(240);
+              }
+              state.swappingIndices = [];
+            }
+            await mergeSort(0, n - 1);
+            for (let k = 0; k < n; k++) state.sortedIndices.add(k);
+          }
+
+          state.comparingIndices = [];
+          state.swappingIndices = [];
+          state.isSortingAnim = false;
+          SFX.win();
+          setTeacherHint(`${algo.toUpperCase()} SORT complete in ${state.ops} operations!`);
+          renderAll();
+        } catch (err) {
+          state.comparingIndices = [];
+          state.swappingIndices = [];
+          state.isSortingAnim = false;
+          renderAll();
+        }
+      }
+
+      // --- Render UI ---
+      function renderAll() {
+        const N = state.seatCount;
+        const compact = N > 12;
+
+        // 1. Score & Ops
+        el.scoreDisplay.textContent = `Score: ${state.score}`;
+        el.opsCountDisplay.textContent = String(state.ops);
+        el.opsLimitDisplay.textContent = state.opLimit !== null ? `Limit: ${state.ops}/${state.opLimit}` : 'Limit: ∞';
+
+        // 2. Chalkboard Array Row
+        el.chalkArrayRow.innerHTML = state.seats.map((stu, idx) => {
+          const isSelected = state.selectedSeats.includes(idx);
+          const isComp = state.comparingIndices.includes(idx);
+          const isSwap = state.swappingIndices.includes(idx);
+          const isSorted = state.sortedIndices.has(idx);
+          const isLinCur = state.stageId === 3 && state.searchPhase === 'linear' && state.searchCursor === idx;
+          const isBinMode = (state.stageId === 3 || state.stageId === 5) && state.searchPhase === 'binary';
+          const isLow = isBinMode && idx === state.bLow;
+          const isHigh = isBinMode && idx === state.bHigh;
+          const isMid = isBinMode && idx === state.bMid;
+          const isDim = isBinMode && (idx < state.bLow || idx > state.bHigh);
+
+          const classes = [
+            'array-tile',
+            compact ? 'compact' : '',
+            !stu ? 'empty-slot' : '',
+            isSelected ? 'selected' : '',
+            (isComp || isLinCur) ? 'comparing' : '',
+            isSwap ? 'swapping' : '',
+            isSorted ? 'sorted-ok' : '',
+            isLow ? 'bsearch-low' : '',
+            isHigh ? 'bsearch-high' : '',
+            isMid ? 'bsearch-mid' : '',
+            isDim ? 'bsearch-dim' : ''
+          ].filter(Boolean).join(' ');
+
+          return `
+            <div class="array-tile-wrap" data-seat="${idx}">
+              <div class="${classes}">
+                <span>${stu ? stu.roll : '?'}</span>
+                ${stu && state.stageId === 4 && state.emergencyMode === 'priority' ? `<span class="tile-prio">P${stu.priority}</span>` : ''}
+              </div>
+              <span class="tile-idx">[${idx}]</span>
+            </div>
+          `;
+        }).join('');
+
+        el.chalkArrayRow.querySelectorAll('.array-tile-wrap').forEach(tile => {
+          tile.addEventListener('click', () => handleSeatClick(parseInt(tile.dataset.seat, 10)));
+        });
+
+        // 3. Chalkboard Secondary Action Bar
+        renderChalkActionBar();
+
+        // 4. Entry Queue Strip
+        if (state.queue.length === 0) {
+          const pending = state.pendingArrivals?.length || 0;
+          el.entryQueueList.innerHTML = `<span style="font-size:0.82rem; font-weight:700; color:#64748b;">
+            ${pending > 0 ? `${pending} student(s) outside — click ENQUEUE` : 'Queue empty'}
+          </span>`;
+        } else {
+          el.entryQueueList.innerHTML = state.queue.map((stu, idx) => `
+            <div class="queue-student-chip ${idx === 0 ? 'front-chip' : ''}">
+              ${idx === 0 ? '<span class="queue-tag">FRONT</span>' : ''}
+              <span>Roll #${stu.roll}</span>
+              ${idx === state.queue.length - 1 && state.queue.length > 1 ? '<span class="queue-tag">REAR</span>' : ''}
+            </div>
+          `).join('');
+        }
+
+        // 5. Desks Grid
+        el.desksGrid.className = 'desks-grid' + (N > 20 ? ' ultra-seats' : N > 12 ? ' many-seats' : '');
+        el.desksGrid.innerHTML = state.seats.map((stu, idx) => {
+          const isSelected = state.selectedSeats.includes(idx);
+          const isComp = state.comparingIndices.includes(idx) || (state.stageId === 3 && state.searchPhase === 'linear' && state.searchCursor === idx);
+          const isSwap = state.swappingIndices.includes(idx);
+          const slotClasses = [
+            'desk-slot',
+            isSelected ? 'selected' : '',
+            isComp ? 'comparing' : '',
+            isSwap ? 'swapping' : ''
+          ].filter(Boolean).join(' ');
+
+          return `
+            <div class="${slotClasses}" data-seat="${idx}">
+              <div class="roll-pill ${!stu ? 'empty-pill' : ''} ${isSelected ? 'selected-pill' : ''}">
+                <span>${stu ? stu.roll : 'EMPTY'}</span>
+                ${stu && state.stageId === 4 && state.emergencyMode === 'priority' ? `<span class="prio-tag">P${stu.priority}</span>` : ''}
+              </div>
+              <div class="${stu ? 'student-enter-anim' : ''}" style="height:${compact ? 50 : 64}px; display:flex; align-items:flex-end;">
+                ${stu ? renderStudentSVG(stu, compact) : ''}
+              </div>
+              <div class="desk-wooden-top ${compact ? 'compact' : ''}">
+                <span class="desk-seat-index">[${idx}]</span>
+              </div>
+              <div class="desk-legs ${compact ? 'compact' : ''}">
+                <div class="desk-leg"></div>
+                <div class="desk-leg"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        el.desksGrid.querySelectorAll('.desk-slot').forEach(slot => {
+          slot.addEventListener('click', () => handleSeatClick(parseInt(slot.dataset.seat, 10)));
+        });
+
+        // 6. Temp Stack Well
+        if (state.stack.length === 0) {
+          el.tempStackWell.innerHTML = `<div class="stack-empty-text">EMPTY</div>`;
+        } else {
+          el.tempStackWell.innerHTML = state.stack.map((stu, idx) => {
+            const isTop = idx === state.stack.length - 1;
+            return `
+              <div class="stack-item-card ${isTop ? 'top-item' : ''}">
+                <span>Roll #${stu.roll}</span>
+                <span style="font-size:0.72rem; background:#1d2436; color:#fff; padding:1px 6px; border-radius:6px;">
+                  ${isTop ? 'TOP' : `#${idx}`}
+                </span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // 7. Toolbox Button States
+        el.btnPush.disabled = state.isSortingAnim || state.selectedSeats.length !== 1 || !state.seats[state.selectedSeats[0]];
+        el.btnPop.disabled = state.isSortingAnim || state.stack.length === 0 || !state.seats.includes(null);
+        el.btnEnqueue.disabled = state.isSortingAnim || !(state.pendingArrivals && state.pendingArrivals.length > 0);
+        el.btnDequeue.disabled = state.isSortingAnim || state.queue.length === 0 || !state.seats.includes(null);
+        el.btnSwap.disabled = state.isSortingAnim || state.selectedSeats.length !== 2;
+      }
+
+      function renderChalkActionBar() {
+        if (state.stageId === 3) {
+          const isSorted = state.searchPhase !== 'sort';
+          el.chalkActionBar.innerHTML = `
+            <span style="font-weight:800;">Target Roll: #${state.searchTarget}</span>
+            <button id="btnLinSearch" class="chalk-mini-btn" ${state.searchPhase !== 'linear' ? 'disabled' : ''}>
+              🔍 Step Linear Search
+            </button>
+            <button id="btnBinSearch" class="chalk-mini-btn" ${state.searchPhase !== 'binary' ? 'disabled' : ''}>
+              ⚡ Step Binary Search ${isSorted ? `(L:${state.bLow} M:${state.bMid} H:${state.bHigh})` : '(Locked: Sort First)'}
+            </button>
+          `;
+          document.getElementById('btnLinSearch')?.addEventListener('click', stepLinearSearch);
+          document.getElementById('btnBinSearch')?.addEventListener('click', stepBinarySearch);
+        } else if (state.stageId === 5) {
+          el.chalkActionBar.innerHTML = `
+            <span style="font-weight:800;">Target: #${state.searchTarget}</span>
+            <button id="btnBossBinSearch" class="chalk-mini-btn" ${state.searchPhase !== 'binary' ? 'disabled' : ''}>
+              ⚡ Binary Search Step ${state.searchPhase === 'binary' ? `(Low:${state.bLow} Mid:${state.bMid} High:${state.bHigh})` : '(Sort First)'}
+            </button>
+          `;
+          document.getElementById('btnBossBinSearch')?.addEventListener('click', stepBinarySearch);
+        } else if (state.stageId === 6) {
+          el.chalkActionBar.innerHTML = `
+            <button class="chalk-mini-btn" data-algo="bubble" ${state.isSortingAnim ? 'disabled' : ''}>Bubble</button>
+            <button class="chalk-mini-btn" data-algo="selection" ${state.isSortingAnim ? 'disabled' : ''}>Selection</button>
+            <button class="chalk-mini-btn" data-algo="insertion" ${state.isSortingAnim ? 'disabled' : ''}>Insertion</button>
+            <button class="chalk-mini-btn" data-algo="merge" ${state.isSortingAnim ? 'disabled' : ''}>Merge</button>
+            <button class="chalk-mini-btn" data-algo="quick" ${state.isSortingAnim ? 'disabled' : ''}>Quick</button>
+            <button id="btnReshuffleLab" class="chalk-mini-btn" ${state.isSortingAnim ? 'disabled' : ''}>🔀 Scramble</button>
+          `;
+          el.chalkActionBar.querySelectorAll('[data-algo]').forEach(btn => {
+            btn.addEventListener('click', () => runSortingDemo(btn.dataset.algo));
+          });
+          document.getElementById('btnReshuffleLab')?.addEventListener('click', () => initStage(6));
+        } else {
+          el.chalkActionBar.innerHTML = `
+            <span style="font-size:0.8rem; color:#d1fae5;">
+              💡 Tip: Click seats above or desks below to select, then click <strong>SWAP</strong> or <strong>PUSH / POP</strong>.
+            </span>
+          `;
+        }
+      }
+
+      // --- Confetti Celebration ---
+      function launchConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const pieces = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 200,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: SHIRT_COLORS[Math.floor(Math.random() * SHIRT_COLORS.length)],
+          vy: 3 + Math.random() * 4,
+          vx: -2 + Math.random() * 4,
+          rot: Math.random() * 360
+        }));
+
+        let frames = 0;
+        function animateConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 5;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 130) {
+            requestAnimationFrame(animateConfetti);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        animateConfetti();
+      }
+
+      // --- Event Listeners ---
+      el.homeBtn.addEventListener('click', () => {
+        SFX.select();
+        renderStageCards();
+        el.homeModal.classList.add('active');
+      });
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        el.soundToggleBtn.textContent = soundEnabled ? '🔊 SFX' : '🔇 MUTE';
+        if (soundEnabled) SFX.select();
+      });
+
+      el.seatCountInput.addEventListener('input', () => {
+        el.seatCountVal.textContent = el.seatCountInput.value;
+      });
+
+      el.startStageBtn.addEventListener('click', () => {
+        SFX.dequeue();
+        el.homeModal.classList.remove('active');
+        initStage(state.stageId);
+      });
+
+      el.replayBtn.addEventListener('click', () => {
+        SFX.select();
+        initStage(state.stageId);
+      });
+
+      el.nextStageBtn.addEventListener('click', () => {
+        SFX.dequeue();
+        const next = Math.min(6, state.stageId + 1);
+        initStage(next);
+      });
+
+      el.btnPush.addEventListener('click', doPush);
+      el.btnPop.addEventListener('click', doPop);
+      el.btnEnqueue.addEventListener('click', doEnqueue);
+      el.btnDequeue.addEventListener('click', doDequeue);
+      el.btnSwap.addEventListener('click', doSwap);
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (el.homeModal.classList.contains('active') || el.resultModal.classList.contains('active')) return;
+        const k = e.key.toLowerCase();
+        if (k === 's' || e.key === 'Enter') doSwap();
+        else if (k === 'p') doPush();
+        else if (k === 'o') doPop();
+        else if (k === 'e') doEnqueue();
+        else if (k === 'd') doDequeue();
+      });
+
+      // Boot initial screen
+      renderStageCards();
+      initStage(2);
+      clearInterval(state.timerInterval); // Pause timer while Home Modal is open
+    })();
+  </script>
+</body>
+</html>
